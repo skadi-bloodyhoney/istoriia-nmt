@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover">
+<title>Керування базою — Історія України</title>
+<script src="js/theme.js"></script>
+<link rel="stylesheet" href="css/style.css"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1f302b">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+</head>
+<body>
+<header class="site-header"><div class="container">
+  <div class="top-links"><a class="back-link" href="index.html">← До тем</a><a class="back-link" id="viewTopicLink" href="index.html">Переглянути тему →</a></div>
+  <p class="eyebrow">РЕДАГУВАННЯ</p><h1>Матеріали теми</h1>
+  <p class="subtitle">Конспект, основні дати й історичні карти.</p>
+</div></header>
+
+<main class="container admin-main">
+  <div class="topic-bar">
+    <label>ТЕМА<select id="topicSelect"></select></label>
+    <div class="save-chips"><button id="saveChip" class="save-chip" type="button" hidden></button><button id="cloudChip" class="save-chip" type="button" hidden></button></div>
+    <div class="tabs" role="tablist" aria-label="Розділи">
+      <button class="tab" role="tab" type="button" data-tab="notes" aria-selected="true">Конспект</button>
+      <button class="tab" role="tab" type="button" data-tab="dates" aria-selected="false">Дати<span class="tab-count" id="tabDatesCount"></span></button>
+      <button class="tab" role="tab" type="button" data-tab="maps" aria-selected="false">Карти<span class="tab-count" id="tabMapsCount"></span></button>
+      <button class="tab" role="tab" type="button" data-tab="backup" aria-selected="false">Резервна копія</button>
+    </div>
+  </div>
+
+  <section class="content-card notes-admin-card" data-panel="notes">
+    <p class="section-label">ОСНОВНИЙ МАТЕРІАЛ</p><h2>Конспект з теми</h2>
+    <form id="notesForm">
+      <label><span class="visually-hidden">Конспект</span><textarea id="notesText" name="notes" class="notes-textarea" placeholder="Запиши тут головні події, причини та наслідки, важливі поняття й основні дати. Кожен абзац — з нового рядка."></textarea></label>
+      <div class="actions"><button class="btn" type="submit">Зберегти зараз</button><button class="btn secondary" id="clearNotesBtn" type="button">Очистити поле</button><button class="btn danger" id="deleteNotesBtn" type="button" hidden>Видалити конспект</button></div>
+      <p id="notesStatus" class="status" aria-live="polite"></p>
+    </form>
+  </section>
+
+  <section class="content-card" data-panel="dates" hidden>
+    <div class="section-heading"><div><p class="section-label">КОРОТКИЙ СПИСОК</p><h2>Основні дати</h2></div><span id="topicDatesCount" class="count-badge">0</span></div>
+    <form id="topicDateForm" class="date-entry-form">
+      <div class="date-entry-fields"><label>Дата<input id="topicDateValue" name="date" required placeholder="Наприклад, 988 рік"></label><label>Подія<input id="topicDateEvent" name="event" required placeholder="Хрещення Русі"></label></div>
+      <div class="actions"><button class="btn" id="saveTopicDateBtn" type="submit">Додати дату</button><button class="btn secondary" id="cancelTopicDateBtn" type="button" hidden>Скасувати</button></div>
+      <p id="topicDateStatus" class="status" aria-live="polite"></p>
+    </form>
+    <div id="topicDatesList" class="topic-dates-list"></div>
+  </section>
+
+  <section class="content-card map-admin-card" data-panel="maps" hidden>
+    <div class="section-heading"><div><p class="section-label">ВІЗУАЛЬНІ МАТЕРІАЛИ</p><h2>Карти</h2></div><span id="mapRecordsCount" class="count-badge">0</span></div>
+    <select id="mapTopicSelect" class="hidden-select" aria-hidden="true" tabindex="-1"></select>
+    <form id="mapForm" class="map-entry-form">
+      <label>Назва карти<input name="title" required placeholder="Наприклад, Українські землі у XVII столітті"></label>
+      <label>Файл карти (JPG, PNG, WebP)<input name="mapFile" id="mapFile" type="file" accept="image/*" required></label>
+      <div id="mapPreview" class="map-upload-preview" hidden></div>
+      <details class="optional-fields"><summary>Додатково: період, опис і джерело</summary>
+        <label>Дата / історичний період<input name="date" placeholder="Наприклад, 1648–1657 роки"></label>
+        <label>Опис карти<textarea name="description" placeholder="Що зображено на карті..."></textarea></label>
+        <label>Джерело / автор<input name="source" placeholder="Назва атласу або посилання"></label>
+      </details>
+      <div class="actions"><button class="btn" id="saveMapBtn" type="submit">Додати карту</button><button class="btn secondary" id="cancelMapBtn" type="button" hidden>Скасувати редагування</button></div>
+      <p class="form-hint">Зображення автоматично зменшується для економії місця. Бажано обирати файл до 10 МБ.</p>
+      <p id="mapStatus" class="status" aria-live="polite"></p>
+    </form>
+    <div id="mapRecords" class="records-list"></div>
+  </section>
+
+  <section class="content-card" data-panel="backup" hidden>
+    <div class="section-heading"><div><p class="section-label">КОПІЯ 1 · НА КОМП'ЮТЕРІ</p><h2>Автозбереження в теку</h2></div></div>
+    <p id="folderInfo"></p>
+    <div class="actions"><button class="btn" id="folderConnectBtn" type="button">Вибрати теку</button><button class="btn" id="folderAllowBtn" type="button" hidden>Дозволити запис</button><button class="btn secondary" id="folderSaveBtn" type="button" hidden>Зберегти зараз</button><button class="btn secondary" id="folderRestoreBtn" type="button" hidden>Відновити з теки</button><button class="btn danger" id="folderDisconnectBtn" type="button" hidden>Вимкнути</button></div>
+    <p id="folderStatus" class="status" aria-live="polite"></p>
+  </section>
+
+  <section class="content-card" data-panel="backup" hidden id="cloudBox">
+    <div class="section-heading"><div><p class="section-label">КОПІЯ 2 · У ХМАРІ</p><h2>Синхронізація з телефоном</h2></div></div>
+    <div id="cloudContent"><p class="empty-state">Завантаження…</p></div>
+  </section>
+
+  <section class="content-card" data-panel="backup" hidden>
+    <div class="section-heading"><div><p class="section-label">КОПІЯ 3 · ВРУЧНУ</p><h2>Резервна копія файлом</h2></div></div>
+    <p>Усе зберігається лише в цьому браузері на цьому пристрої. Роби «Експорт JSON» хоча б раз на тиждень. Імпорт JSON замінює поточні дані — так само можна перенести все на телефон.</p>
+    <div id="storageStatus" class="storage-status" aria-live="polite"></div>
+    <div class="actions"><button class="btn" id="exportBtn" type="button">Експорт JSON</button><button class="btn secondary" id="importBtn" type="button">Імпорт JSON</button><input id="importFile" type="file" accept=".json,application/json" hidden><button class="btn danger" id="clearBtn" type="button">Очистити всі дані</button></div>
+    <p id="backupStatus" class="status"></p>
+  </section>
+</main>
+<script src="js/local-images.js"></script>
+<script src="js/folder-sync.js"></script>
+<script src="js/cloud-sync.js"></script>
+<script src="js/admin.js"></script>
+<script>
+/* Вкладки й лічильники (лише відображення; дані не змінює) */
+(function(){
+  const tabs=[...document.querySelectorAll(".tab")], panels=[...document.querySelectorAll("[data-panel]")];
+  function open(name){
+    if(!panels.some(p=>p.dataset.panel===name)) name="notes";
+    tabs.forEach(t=>t.setAttribute("aria-selected",String(t.dataset.tab===name)));
+    panels.forEach(p=>p.hidden=p.dataset.panel!==name);
+    try{sessionStorage.setItem("adminTab",name);}catch{}
+  }
+  tabs.forEach(t=>t.addEventListener("click",()=>open(t.dataset.tab)));
+  open(location.hash.slice(1)||sessionStorage.getItem("adminTab")||"notes");
+  // Якщо користувач натиснув «Редагувати» біля карти — показати вкладку карт.
+  document.querySelector("#mapRecords").addEventListener("click",e=>{if(e.target.closest("[data-map-edit]"))open("maps");});
+  const sync=()=>{
+    const d=document.querySelector("#topicDatesCount").textContent, m=document.querySelector("#mapRecordsCount").textContent;
+    document.querySelector("#tabDatesCount").textContent=d&&d!=="0"?d:"";
+    document.querySelector("#tabMapsCount").textContent=m&&m!=="0"?m:"";
+    const id=document.querySelector("#topicSelect").value; if(id)document.querySelector("#viewTopicLink").href="topic.html?id="+encodeURIComponent(id);
+  };
+  new MutationObserver(sync).observe(document.querySelector("#topicDatesCount"),{childList:true,characterData:true,subtree:true});
+  new MutationObserver(sync).observe(document.querySelector("#mapRecordsCount"),{childList:true,characterData:true,subtree:true});
+  document.querySelector("#topicSelect").addEventListener("change",sync);
+})();
+</script>
+<script>if ("serviceWorker" in navigator && location.protocol.startsWith("http")) addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js").catch(console.error));</script>
+</body></html>

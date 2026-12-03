@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover">
+<title>Історія України — підготовка до НМТ</title>
+<script src="js/theme.js"></script>
+<link rel="stylesheet" href="css/style.css">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1f302b">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Історія НМТ"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+</head>
+<body>
+<header class="site-header">
+  <div class="container">
+    <p class="eyebrow">ПІДГОТОВКА ДО НМТ</p>
+    <h1>Історія України</h1>
+    <p class="subtitle">Мої конспекти, дати й карти — по темах.</p>
+  </div>
+</header>
+<main class="container">
+  <section class="intro">
+    <div>
+      <h2>Теми</h2>
+      <p id="topics-summary">Оберіть тему.</p>
+    </div>
+    <input id="topic-search" class="search-input" type="search" placeholder="Пошук теми…" aria-label="Пошук теми" autocomplete="off">
+  </section>
+  <section id="topics" class="topics-grid"><p>Завантаження...</p></section>
+</main>
+<script src="js/local-images.js"></script>
+<script src="js/cloud-sync.js"></script>
+<script src="js/main.js"></script>
+<script>if ("serviceWorker" in navigator && location.protocol.startsWith("http")) addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js").catch(console.error));</script>
+</body>
+</html>

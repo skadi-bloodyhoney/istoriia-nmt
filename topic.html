@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover">
+<title>Тема — Історія України</title>
+<script src="js/theme.js"></script>
+<link rel="stylesheet" href="css/style.css"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1f302b">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+</head>
+<body>
+<header class="site-header"><div class="container">
+  <div class="top-links"><a class="back-link" href="index.html">← Усі теми</a><a class="back-link admin-link" id="admin-link" href="admin.html">＋ Додати матеріали</a></div>
+  <p class="eyebrow" id="topic-eyebrow">ТЕМА</p><h1 id="topic-title">Завантаження...</h1>
+</div></header>
+<main class="container">
+  <section class="topic-layout">
+    <section class="content-card topic-notes-card">
+      <p class="section-label">ГОЛОВНЕ</p>
+      <div class="section-heading"><h2>Конспект з теми</h2></div>
+      <div id="topic-notes" class="topic-notes"><p class="empty-state">Конспект ще не додано.</p></div>
+      <div class="topic-dates-section">
+        <div class="section-heading"><h3>Основні дати</h3><span id="topic-dates-count" class="count-badge">0</span></div>
+        <div id="topic-dates-list" class="topic-dates-list"><p class="empty-state">Дати ще не додані.</p></div>
+      </div>
+    </section>
+    <section class="content-card">
+      <div class="section-heading"><div><p class="section-label">ВІЗУАЛЬНІ МАТЕРІАЛИ</p><h2>Карти</h2></div><span id="maps-count" class="count-badge">0</span></div>
+      <div id="maps-list" class="materials-grid"><p class="empty-state">Карти ще не додані.</p></div>
+    </section>
+  </section>
+  <nav class="topic-nav" id="topic-nav" aria-label="Сусідні теми"></nav>
+</main>
+<div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Перегляд карти">
+  <button class="lightbox-close" type="button" aria-label="Закрити">×</button>
+  <button class="lightbox-nav prev" type="button" aria-label="Попередня карта">‹</button>
+  <img alt="">
+  <div class="lightbox-caption"></div>
+  <button class="lightbox-nav next" type="button" aria-label="Наступна карта">›</button>
+</div>
+<script src="js/local-images.js"></script><script src="js/cloud-sync.js"></script><script src="js/topic.js"></script>
+<script>if ("serviceWorker" in navigator && location.protocol.startsWith("http")) addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js").catch(console.error));</script>
+</body></html>
